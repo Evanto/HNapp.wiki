@@ -24,10 +24,10 @@ If as a result, you're getting the following error, you need to add your current
 ```
 Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get http://%2Fvar%2Frun%2Fdocker.sock/v1.40/containers/json: dial unix /var/run/docker.sock: connect: permission denied
 ``` 
-# Add your current user to the `docker` group
+# Add Current User to the Docker Group
 Here is a short instruction on how to do this: [Add Current User to the Docker Group on Ubuntu](https://github.com/Evanto/qna/wiki/DOCKERFILE-add-used-to-group-docker). 
  
-# Clone the app that you’re going to dockerize 
+# Clone the App That You’re Going to Dockerize 
 Clone the app you’re going to dockerize (flatris) with `git clone` and go to the project directory `cd flatris`. We'll be working from the project directory. 
 
 # Create Dockerfile
@@ -35,7 +35,7 @@ Clone the app you’re going to dockerize (flatris) with `git clone` and go to t
 In the root of your project directory, create dockerfile: `subl Dockerfile` if using Sublime text editor. This will create a new empty dockerfile and open it in Sublime. 
 In the previous versions of Docker, you could write the file name only from the capital letter (Dockerfile). Today, it's not a mistake anymore to use lowercase (dockerfile), but kind of good practice to still use the former to avoid confusing anyone. 
 
-# Write your dockerfile. 
+# Write Your Dockerfile. 
 
 # Build and Image from Dockerfile with Your App Inside
 
