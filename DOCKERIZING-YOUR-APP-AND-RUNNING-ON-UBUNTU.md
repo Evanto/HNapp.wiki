@@ -3,9 +3,8 @@
 Let's see how to containerize your app by writing a dockerfile, build an image from it, and run your build locally in Docker. The core workflow around the dockerfile is: 
 
 Write Dockerfile -> build an image from a Dockerfile with `docker build` -> run the image with `docker run`. 
-As an app to dockerize we'll take a JS app Flatris from GitHub: 
 
-We will use this JS app called [Flatris](https://github.com/timurb/flatris) from GitHub. 
+We'll dockerize a JS app called [Flatris](https://github.com/timurb/flatris) from GitHub. 
 
 
  
