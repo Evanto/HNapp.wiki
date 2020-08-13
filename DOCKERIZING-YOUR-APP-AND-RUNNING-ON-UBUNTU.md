@@ -9,3 +9,20 @@
 7. Build an image from dockerfile and give it a name with `docker build . -t flatris`
 8. Run your docker container explicitely providing the port with `docker run . -it --rm -p 3000:3000 flatris`
 9. See your app on [localhost:3000 ](localhost:3000 ) 
+
+# Install Docker
+I installed Docker by following all the steps of official installation guide [Install Docker on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). As a text editor for writing the dockerfile I'll be using Sublime text editor with dockerfile syntax highlighting. You can use any editor of your choice. 
+
+# Add your current user to the `docker` group
+Docker normally requires you to add your current user to the `docker` group to actually start using docker commands. After installing Docker, run  
+```
+docker ps
+```
+If as a result, you're getting the following error, you need to add your current user to the `docker` group.
+
+```
+Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get http://%2Fvar%2Frun%2Fdocker.sock/v1.40/containers/json: dial unix /var/run/docker.sock: connect: permission denied
+``` 
+Here is a short instruction on how to do this: [Add Current User to the Docker Group on Ubuntu](https://github.com/Evanto/qna/wiki/DOCKERFILE-add-used-to-group-docker). 
+ 
+
