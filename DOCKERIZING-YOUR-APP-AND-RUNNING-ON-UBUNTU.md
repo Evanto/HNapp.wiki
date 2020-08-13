@@ -4,8 +4,8 @@ Let's see how to containerize your app by writing a dockerfile, build an image f
 Write Dockerfile -> build an image with the docker build` command -> run the image with `docker run` command. 
 As an app to dockerize we'll take a JS app Flatris from GitHub: 
 
-We will use this JS app called Flatris from GitHub. 
-[Flatris](https://github.com/timurb/flatris)
+We will use this JS app called [Flatris](https://github.com/timurb/flatris) from GitHub. 
+
 
  
 
@@ -39,8 +39,13 @@ Got permission denied while trying to connect to the Docker daemon socket at uni
 Here is a short instruction on how to do this: [Add Current User to the Docker Group on Ubuntu](https://github.com/Evanto/qna/wiki/DOCKERFILE-add-used-to-group-docker). 
  
 ## Clone the App That You’re Going to Dockerize 
-Clone the app you’re going to dockerize (flatris) with `git clone` and go to the project directory `cd flatris`. We'll be working from the project directory. 
+Clone the app you’re going to dockerize - in our case, it's Flatris, and go to the project directory:
+```
+git clone https://github.com/timurb/flatris.git
+cd flatris/
+```
 
+ 
 ## Create Dockerfile
 
 In the root of your project directory, create dockerfile: `subl Dockerfile` if using Sublime text editor. This will create a new empty dockerfile and open it in Sublime. 
