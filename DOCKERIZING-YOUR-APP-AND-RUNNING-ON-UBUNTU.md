@@ -23,6 +23,15 @@ We'll dockerize a JS app called [Flatris](https://github.com/timurb/flatris) fro
 
 ## Install Docker
 I installed Docker by following all the steps of the official installation guide [Install Docker on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). As a text editor for writing the dockerfile I'll be using Sublime text editor with dockerfile syntax highlighting. You can use any editor of your choice. 
+Check Docker version: 
+```
+docker -version
+```
+List Docker commands: 
+
+```
+docker
+```
 
 ## Test Docker Installation
 
