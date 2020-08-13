@@ -35,7 +35,7 @@ Clone the app you’re going to dockerize (flatris) with `git clone` and go to t
 In the root of your project directory, create dockerfile: `subl Dockerfile` if using Sublime text editor. This will create a new empty dockerfile and open it in Sublime. 
 In the previous versions of Docker, you could write the file name only from the capital letter (Dockerfile). Today, it's not a mistake anymore to use lowercase (dockerfile), but kind of good practice to still use the former to avoid confusing anyone. 
 
-# Write Your Dockerfile. 
+# Write Your Dockerfile 
 
 # Build and Image from Dockerfile with Your App Inside
 
