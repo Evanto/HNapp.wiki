@@ -1,8 +1,8 @@
 # Steps
 
 1. Install Docker 
-2. Add your current user to the `docker` group
-3. Test installation with `docker ps` (make sure there are no errors) 
+2. Test installation with `docker ps` (make sure there are no errors) 
+3. Add your current user to the `docker` group (if necessary)
 4. Clone the app you’re going to dockerize (flatris) with `git clone` and go to the project directory `cd flatris`
 5. In the root of your project directory, create dockerfile: `subl dockerfile` if using Sublime text editor
 6. Write your dockerfile
