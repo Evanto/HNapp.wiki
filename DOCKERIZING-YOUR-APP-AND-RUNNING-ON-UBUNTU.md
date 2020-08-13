@@ -10,7 +10,7 @@
 6. Write your dockerfile
 7. Build an image from dockerfile and give it a name with `docker build . -t flatris`
 8. Run your Docker container explicitly providing the port with `docker run . -it --rm -p 3000:3000 flatris`
-9. See your app on [localhost:3000 ](localhost:3000 ) 
+9. See your app on [localhost:3000](localhost:3000) 
 
 ## Install Docker
 I installed Docker by following all the steps of the official installation guide [Install Docker on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). As a text editor for writing the dockerfile I'll be using Sublime text editor with dockerfile syntax highlighting. You can use any editor of your choice. 
