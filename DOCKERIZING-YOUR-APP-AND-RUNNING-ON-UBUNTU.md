@@ -27,7 +27,7 @@ Check Docker version:
 ```
 docker -version
 ```
-List Docker commands: 
+List all available Docker commands: 
 
 ```
 docker
