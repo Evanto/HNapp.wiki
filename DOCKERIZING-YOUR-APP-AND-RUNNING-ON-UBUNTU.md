@@ -1,6 +1,9 @@
 # Dockerizing an App and Running it in a Container on Ubuntu
 
-Let's see how to containerize your app by writing a dockerfile, build an image from it, and run your build locally in Docker. 
+Let's see how to containerize your app by writing a dockerfile, build an image from it, and run your build locally in Docker. The core workflow around the dockerfile is: 
+Write Dockerfile -> build an image with the docker build` command -> run the image with `docker run` command. 
+ 
+
 ## Steps
 
 1. Install Docker 
