@@ -6,9 +6,7 @@ Our ready Dockerfile:
 # take the node image from dockerhub as a base image to build our container on
 FROM node:alpine
 
-# create working directory "app" for our app
-RUN mkdir /app
-# run commands from the "app" directory
+
 WORKDIR /app
 
 # copy package.json from current local directory to the working directory of our container 
@@ -24,7 +22,7 @@ RUN yarn build
 
 # FYI that 
 EXPOSE 3000
-# command launched by default once the image is up. yarn start starts the web server
+# command launched by default once the image is up. yarn start starts the webserver
 CMD yarn start 
 ```
 
@@ -39,7 +37,7 @@ subl Dockerfile
 ```
 ## Add Base Image
 
-First, we need to define the base image that we're going to build our image on. Since we have a JS app, we'll use the node image from Docker Hub. We'll take the alpine container, which is much lighter than the node one. 
+First, we need to define the base image that we're going to build our image on. Since we have a JS app, we'll use the node image from Docker Hub. We'll take the [node alpine container](https://hub.docker.com/r/mhart/alpine-node/) - a minimal Node.js built on Alpine Linux, which is much lighter than the node one. 
 
 ```
 node:alpine
@@ -54,4 +52,6 @@ WORKDIR /app
 ``` 
 Here we told Docker to create a working directory named "app" and set it as a working directory to execute further commands from. People often write `RUN mkdir /app` directive before this line to create the directory first, but that's not necessary.
 
- 
+## Install Dependencies 
+
+This image comes with Node.js and NPM already installed so the next thing we need to do is to install your app dependencies using the npm binary. Please note that if you are using npm version 4 or earlier a package-lock.json file will not be generated.
