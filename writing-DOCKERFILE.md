@@ -65,3 +65,7 @@ People often write:
  COPY . /app  
  RUN npm install  
 ```
+
+But Docker needs to execute `yarn install` each time you change the source code of your app. If you change it frequently (and there are big chances you are), this piece of the Dockerfile is very inefficient. It will take time every time you build your image - for each little change you will reinstall the whole nodejs package without using cache. It's far better to cache this step to make it load faster next time. 
+if we'll change the source code of the app frequently, 
+ 
