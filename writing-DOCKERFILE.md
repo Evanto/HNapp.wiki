@@ -95,3 +95,8 @@ This way installing dependencies will get cached in Docker and won't be repeated
 # Bundles the app into static files for production
 RUN yarn build
 ```
+
+
+
+#### Links
+* [Dockerizing a Node.js web app](https://nodejs.org/de/docs/guides/nodejs-docker-webapp/)
