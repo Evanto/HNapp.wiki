@@ -56,7 +56,9 @@ Here we told Docker to create a working directory named "app" and set it as a wo
 
 ## Install Dependencies 
 
-This image comes with Node.js and Yarn package manager already installed. So the next step is to install dependencies for your app using the Yarn binary. 
+This image comes with Node.js and Yarn package manager already installed. So the next step is to install dependencies for your app using the Yarn binary. Before this, we need to copy the `package.json` 
+
+The `package.json` file provides information to the package manager (in our case, Yarn), that allows it to identify the project and handle its dependencies. Normally, it is located in the root directory of a Node.js project.
 
 ### Note
 People often write: 
