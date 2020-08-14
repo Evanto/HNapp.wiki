@@ -63,6 +63,7 @@ First, we need to copy the `package.json` to the root directory. This file conta
 ```
 # copy package.json from the current local directory to the working directory of our container 
 COPY package.json /app
+
 # install all dependencies for a project with Yarn (package manager for JS)
 RUN yarn install 
 
