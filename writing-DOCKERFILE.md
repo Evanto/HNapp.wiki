@@ -56,19 +56,19 @@ Here we told Docker to create a working directory named "app" and set it as a wo
 
 ## Install Dependencies 
 
-The `node:alpine` image comes with Node.js and Yarn package manager already installed. So our next step is to install dependencies for your app with Yarn. 
+The `node:alpine` image comes with Node.js and Yarn package manager already installed. So the next step is to install dependencies for your app with Yarn. 
 
-First, we need to copy the `package.json` file. It lists packages, dependencies, and their versions for your project handled by Yarn. This file is added to Node.js projects and is normally located in the root directory.  
+First, we need to copy the `package.json` to the root directory. This file contains a list of package versions for your project and is handled by the package manager. It is stored in the root directory of Node.js projects.  
 
 ### Note
-People often write: 
+People often copy the whole project at once: 
 ```
  WORKDIR /app  
  COPY . /app  
  RUN yarn install  
 ```
-
-But Docker needs to execute `yarn install` each time you change the source code of your app. If you change it frequently (and there are big chances you are), this piece of the Dockerfile is very inefficient. It will take time every time you build your image - for each little change you will reinstall the whole nodejs package without using cache. It's far better to cache this step to make it load faster next time. 
+But this is very inefficient and there is a better way. 
+Docker needs to run `yarn install` each time you change the source code of your app. If you change it frequently (and there are big chances you are), this piece of the Dockerfile is very inefficient. It will take time every time you build your image - for each little change you will reinstall the whole Node.js package without using cache. It's far better to cache this step to make it load faster next time. 
 if we'll change the source code of the app frequently. So we first copy package.json to the "app" directory and install all dependencies for a project with Yarn (package manager for JS), and only then copy the rest of the app code: 
 
 ```
