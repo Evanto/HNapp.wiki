@@ -56,4 +56,4 @@ Here we told Docker to create a working directory named "app" and set it as a wo
 
 ## Install Dependencies 
 
-This image comes with Node.js and NPM already installed so the next thing we need to do is to install your app dependencies using the npm binary. Please note that if you are using npm version 4 or earlier a package-lock.json file will not be generated.
+This image comes with Node.js and Yarn package manager already installed. So the next thing we need is to install dependencies for your app using the Yarn binary. 
