@@ -44,6 +44,9 @@ First, we need to define the base image that we're going to build our image on. 
 ```
 node:alpine
 ```
+
+## Create and Set Working Directory 
+
 Next, we need to create a working directory, let's call it "app", (to hold your application code inside the image) and set it as a working directory. The WORKDIR directive does it in one step:   
 
 ```
