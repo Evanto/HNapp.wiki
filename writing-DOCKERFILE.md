@@ -39,12 +39,16 @@ subl Dockerfile
 ```
 ## Add Base Image
 
-First, we need to define the base image that we're going to build our image on. Since we have a JS app, we'll use the node image from Docker Hub. We'll take the alpine container, which is much lighter that the node one. 
+First, we need to define the base image that we're going to build our image on. Since we have a JS app, we'll use the node image from Docker Hub. We'll take the alpine container, which is much lighter than the node one. 
 
 ```
 node:alpine
 ```
-Next, we'll create a working directory named "app" for our app: 
+Next, we need to create a working directory, let's call it "app", (to hold your application code inside the image) and set it as a working directory. The WORKDIR directive does it in one step:   
+
 ```
-RUN mkdir /app
-```
+WORKDIR /app
+``` 
+Here we told Docker to create a working directory named "app" and set it as a working directory to execute further commands from. People often write `RUN mkdir /app` directive before this line to create the directory first, but that's not necessary.
+
+ 
