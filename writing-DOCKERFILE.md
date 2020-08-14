@@ -67,14 +67,15 @@ People often copy the whole project at once:
  COPY . /app  
  RUN yarn install  
 ```
-But this is very inefficient and there is a better way. 
-Docker needs to run `yarn install` each time you change the source code of your app. If you change it frequently (and there are big chances you are), this piece of the Dockerfile is very inefficient. It will take time every time you build your image - for each little change you will reinstall the whole Node.js package without using cache. It's far better to cache this step to make it load faster next time. 
-if we'll change the source code of the app frequently. So we first copy package.json to the "app" directory and install all dependencies for a project with Yarn (package manager for JS), and only then copy the rest of the app code: 
-
+However, this approach is inefficient as it leads to a long image building time. 
+When you don't make changes to your source code, Docker skips this step when while building a container. But normally one makes frequent changes to source code, and even a tiny change makes Docker run `yarn install`, which is one of the longest operations in the Dockerfile which can take several minutes. So it's better to split this step into two: first, copy `package.json` to the "app" directory and install all dependencies for a project with Yarn (package manager for JS), and second, copy the rest of the app code: 
+ 
 ```
  WORKDIR /app  
  COPY package.json /app
  RUN yarn install
  COPY . /app  
 ```
- 
+This way installing dependencies will get cached in Docker and won't be repeated each time you run `docker build` after your source code changes. 
+
+## 
