@@ -63,9 +63,16 @@ People often write:
 ```
  WORKDIR /app  
  COPY . /app  
- RUN npm install  
+ RUN yarn install  
 ```
 
 But Docker needs to execute `yarn install` each time you change the source code of your app. If you change it frequently (and there are big chances you are), this piece of the Dockerfile is very inefficient. It will take time every time you build your image - for each little change you will reinstall the whole nodejs package without using cache. It's far better to cache this step to make it load faster next time. 
-if we'll change the source code of the app frequently, 
+if we'll change the source code of the app frequently. So we first copy package.json to the "app" directory and install all dependencies for a project with Yarn (package manager for JS), and only then copy the rest of the app code: 
+
+```
+ WORKDIR /app  
+ COPY package.json /app
+ RUN yarn install
+ COPY . /app  
+```
  
