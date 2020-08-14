@@ -74,19 +74,24 @@ COPY . /app
 ### Note
 People often copy the whole project at once: 
 ```
- WORKDIR /app  
  COPY . /app  
  RUN yarn install  
 ```
 However, this approach is inefficient as it leads to a long image building time. 
-When you don't make changes to your source code, Docker skips this step when while building a container. But normally one makes frequent changes to source code, and even a tiny change makes Docker run `yarn install`, which is one of the longest operations in the Dockerfile which can take several minutes. So it's better to split this step into two: first, copy `package.json` to the "app" directory and install all dependencies for a project with Yarn (package manager for JS), and second, copy the rest of the app code: 
+When you don't make changes to your source code, Docker skips this step when while building a container. But normally one makes frequent changes to source code, and even a tiny change makes Docker run `yarn install` - one of the longest operations in the Dockerfile which can take several minutes. So it's better to split this step into two: 
+1. Copy `package.json` to the "app" directory and install all dependencies for a project with Yarn (package manager for JS)
+2. Copy the rest of the app code to the "app" directory of your image
  
 ```
- WORKDIR /app  
  COPY package.json /app
  RUN yarn install
  COPY . /app  
 ```
 This way installing dependencies will get cached in Docker and won't be repeated each time you run `docker build` after your source code changes. 
 
-## 
+## Bundle the App into Static Files for Production
+
+```
+# Bundles the app into static files for production
+RUN yarn build
+```
