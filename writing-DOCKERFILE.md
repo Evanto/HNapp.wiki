@@ -6,7 +6,9 @@ Our ready Dockerfile:
 # take the node image from dockerhub as a base image to build our container on
 FROM node:alpine
 
-
+# sets the working directory, if doesn't exist creates it. 
+# So here we create the /app directory and set it as the working directory - in one step. 
+# people write RUN mkdir /app before this line to create the directory first, but that's not necessary. 
 WORKDIR /app
 
 # copy package.json from current local directory to the working directory of our container 
