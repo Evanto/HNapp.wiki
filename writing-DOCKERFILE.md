@@ -100,3 +100,4 @@ RUN yarn build
 
 #### Links
 * [Dockerizing a Node.js web app](https://nodejs.org/de/docs/guides/nodejs-docker-webapp/)
+* [How to Dockerize a Node.js application](https://buddy.works/guides/how-dockerize-node-application)
