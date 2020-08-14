@@ -1,4 +1,4 @@
-# Creating a Dockerfile
+# Writing Dockerfile
 
 Our ready Dockerfile: 
 ```
