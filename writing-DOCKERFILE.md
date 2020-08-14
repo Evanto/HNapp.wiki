@@ -57,3 +57,11 @@ Here we told Docker to create a working directory named "app" and set it as a wo
 ## Install Dependencies 
 
 This image comes with Node.js and Yarn package manager already installed. So the next thing we need is to install dependencies for your app using the Yarn binary. 
+
+### Note
+People often write: 
+```
+ WORKDIR /app  
+ COPY . /app  
+ RUN npm install  
+```
