@@ -47,7 +47,7 @@ node:alpine
 
 ## Create and Set Working Directory 
 
-Next, we need to create a working directory, let's call it "app", (to hold your application code inside the image) and set it as a working directory. The WORKDIR directive does it in one step:   
+Next, we create a working directory, let's call it "app", that will hold application code inside the image, and set it as a working directory. The WORKDIR directive does it in one step:   
 
 ```
 WORKDIR /app
@@ -59,6 +59,16 @@ Here we told Docker to create a working directory named "app" and set it as a wo
 The `node:alpine` image comes with Node.js and Yarn package manager already installed. So the next step is to install dependencies for your app with Yarn. 
 
 First, we need to copy the `package.json` to the root directory. This file contains a list of package versions for your project and is handled by the package manager. It is stored in the root directory of Node.js projects.  
+
+```
+# copy package.json from the current local directory to the working directory of our container 
+COPY package.json /app
+# install all dependencies for a project with Yarn (package manager for JS)
+RUN yarn install 
+
+# copy the remaining contents of the current directory to the working directory of our container
+COPY . /app
+```
 
 ### Note
 People often copy the whole project at once: 
