@@ -215,7 +215,7 @@ exit
 
 #### Links
 * [How to Install Docker and Run Docker Containers in Ubuntu](https://www.tecmint.com/install-docker-and-run-docker-containers-in-ubuntu/)
-* [Dockerizing a Node.js web app](https://nodejs.org/de/docs/guides/nodejs-docker-webapp/)
+* [Dockerizing a Node.js web app !!!](https://nodejs.org/de/docs/guides/nodejs-docker-webapp/)
 * [How to Dockerize a Node.js application](https://buddy.works/guides/how-dockerize-node-application)
 * [Node.js Application with Docker - Quickstart](https://www.digitalocean.com/community/tutorials/how-to-build-a-node-js-application-with-docker-quickstart)
 * [Let’s Dockerize a Nodejs Express API](https://itnext.io/lets-dockerize-a-nodejs-express-api-22700b4105e4)
@@ -223,10 +223,14 @@ exit
 Other Links
 
 * [Best practices for writing Dockerfiles - From Docker](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
+* [Dockerfile reference - From Docker](https://docs.docker.com/engine/reference/builder/)
+* [Best practices for writing Dockerfiles](https://dker.ru/docs/docker-engine/user-guide/work-with-images/best-practices-for-writing-dockerfiles/)
 * [What is Dockerfile | How to create and build Dockerfile | Dockerfile Basic Commands](https://www.youtube.com/watch?v=LQjaJINkQXY)
 * [How to Build Docker Images with Dockerfile](https://linuxize.com/post/how-to-build-docker-images-with-dockerfile/)
 * [How to create Docker Images with a Dockerfile on Ubuntu](https://www.howtoforge.com/tutorial/how-to-create-docker-images-with-dockerfile)
 * [Докер туториал](https://badcode.ru/docker-tutorial-dlia-novichkov-rassmatrivaiem-docker-tak-iesli-by-on-byl-ighrovoi-pristavkoi/#how_install_docker)
+* [КАК РАБОТАТЬ С DOCKERFILE?](https://wiki.merionet.ru/servernye-resheniya/9/kak-rabotat-s-dockerfile/)
+* [Docker: Image vs Container – What is What? – The Main Difference](https://www.shellhacks.com/docker-image-vs-container/)
 * [Изучаем Docker, часть 4: уменьшение размеров образов и ускорение их сборки](https://habr.com/ru/company/ruvds/blog/440658/)
 * [Оптимизация образов Docker](https://habr.com/ru/post/234829/)
 * [Intro Guide to Dockerfile Best Practices](https://www.docker.com/blog/intro-guide-to-dockerfile-best-practices/)
