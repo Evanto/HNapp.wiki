@@ -72,7 +72,7 @@ COPY . /app
 ```
 
 ### Note
-People often copy the whole project at once: 
+People often copy the whole project directory at once and then install dependencies: 
 ```
  COPY . /app  
  RUN yarn install  
