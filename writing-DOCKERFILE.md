@@ -28,6 +28,15 @@ EXPOSE 3000
 CMD yarn start 
 ```
 
+## Docker Directives Used in This Dockerfile
+FROM 
+WORKDIR
+COPY adds files from your Docker client’s current directory.
+RUN 
+EXPOSE 
+CMD
+
+
 ## 1. Create Dockerfile
 Create a new empty file named Dockerfile without extension and open it in any code editor of your choice: 
 ```
@@ -66,16 +75,16 @@ COPY . /app
 RUN yarn install 
 ```
 Don't do this. The best practice for projects that require dependencies is to split installing dependencies and moving the rest of the app: 
-1. copy your dependency list (package.json in Node.js or requirements.txt in Python) first as a separate step 
-2. install dependencies with the package manager 
-3. move the rest of your application code to the image working directory
+1. Copy your dependency list (package.json in Node.js or requirements.txt in Python) first as a separate step 
+2. Install dependencies with the package manager 
+3. Copy the rest of your application code to the image working directory "app"
 
 ```
 COPY package.json /app
 RUN yarn install 
 COPY . /app
 ```
-Here 
+This way installing dependencies will get cached in Docker.  
 
 We speed up the container launch using the cache, splitting copying the folder and installing dependencies into 3 steps instead of 2, so that the installation of dependencies is a separate layer and cached, thus speeding up the download.
 
@@ -88,7 +97,7 @@ To speed up docker builds.
 
 First, we copy the `package.json` to the root directory. This file contains a list of package versions for your project and is handled by the package manager. It is stored in the root directory of Node.js projects.  
 
-COPY adds files from your Docker client’s current directory.
+
 
 
  
@@ -97,12 +106,8 @@ When you don't make changes to your source code, Docker skips this step when whi
 1. Copy `package.json` to the "app" directory and install all dependencies for a project with Yarn (package manager for JS)
 2. Copy the rest of the app code to the "app" directory of your image
  
-```
- COPY package.json /app
- RUN yarn install
- COPY . /app  
-```
-This way installing dependencies will get cached in Docker and won't be repeated each time you run `docker build` after your source code changes. 
+ 
+
 
 ## 5. Build the App for Production
 
