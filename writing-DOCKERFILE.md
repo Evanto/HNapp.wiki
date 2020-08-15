@@ -114,6 +114,15 @@ Make sure that your image was successfully created:
 ```
 docker images
 ```
+Output: 
+```
+eve@private-199:~/Develop/flatris$ docker images
+REPOSITORY                        TAG                   IMAGE ID            CREATED             SIZE
+flatris                           latest                635288eaf026        5 minutes ago       813MB
+<none>                            <none>                b566dd3a005d        20 minutes ago      813MB
+<none>                            <none>                c847ef43f302        2 hours ago         807MB
+
+```
 ## Run Docker Container Based on Your Image
 
 Run a container from the image you've just built from Dockerfile. You do it with the `docker run` command with options, and you must explicitly tell Docker how to map the port that your app will be available at. 
