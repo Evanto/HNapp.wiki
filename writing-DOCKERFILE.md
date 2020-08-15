@@ -33,7 +33,7 @@ Create a new empty file named Dockerfile without extension and open it in any co
 ```
 touch Dockerfile
 ```
-I'll do it in Sublime, that will create a file and automatically open it in one step: 
+I'll use Sublime, it will create a file and open it automatically in one step: 
 ```
 subl Dockerfile
 ```
