@@ -118,6 +118,7 @@ It's nice to inform readers of a Dockerfile about all exposed ports. In this cas
 ```
 EXPOSE 3000
 ```
+# Build Docker Image and Run Container
 
 ## Build Docker Image from Dockerfile 
 You build an image from Dockerfile using `docker build` command with options. It's a good idea to name your images as it makes it easier to identify and use them further. Here we use the `-t` flag and provide a name `flatris` after it to build an image and name it "flatris": 
