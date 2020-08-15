@@ -65,7 +65,7 @@ To make our app work, we need our image to contain Node.js, Yarn package manager
 COPY . /app
 RUN yarn install 
 ```
-Don't do this. The best practice for projects that require dependencies is to do it in 3 steps: 
+Don't do this. The best practice for projects that require dependencies doing this in 3 steps: 
 1. copy your dependency list (package.json in Node.js or requirements.txt in Python) first as a separate step 
 2. install dependencies with the package manager 
 3. move the rest of your application code to the image working directory
