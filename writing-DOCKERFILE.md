@@ -147,6 +147,14 @@ Check that your container launched successfully and mapped ports correctly (list
 docker ps
 ```
 
+Output: 
+```
+eve@private-199:~/Develop/flatris$ docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+362772d0d584        flatris        "docker-entrypoint.s…"   3 minutes ago       Up 3 minutes        0.0.0.0:3000->3000/tcp   zealous_montalcini
+
+```
+
 ## Managing Containers
 
 Stop a container: 
