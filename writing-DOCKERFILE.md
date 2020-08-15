@@ -54,7 +54,7 @@ WORKDIR /app
 ``` 
 Here we told Docker to create a working directory named "app" and set it as a working directory to execute further commands from. People often write `RUN mkdir /app` directive before this line to create the directory first, but that's not necessary.
 
-## 4. Install Dependencies 
+## 4. Install Dependencies and Copy the Rest of Your App
 
 The `node:alpine` image comes with Node.js and Yarn package manager already installed. So the next step is to install dependencies for your app with Yarn. 
 
