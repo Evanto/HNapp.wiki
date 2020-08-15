@@ -123,7 +123,10 @@ docker run . -it --rm -p 3000:3001 flatris
 ```
 Here we map the port with `-p 3000:3001`, and the app will be available at [http://localhost:3000/](http://localhost:3000/) once the container is up.
 
- 
+Check that your container launched successfully: 
+```
+docker ps
+```
 
 #### Links
 * [Dockerizing a Node.js web app](https://nodejs.org/de/docs/guides/nodejs-docker-webapp/)
