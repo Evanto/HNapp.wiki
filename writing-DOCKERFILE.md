@@ -11,7 +11,7 @@ Our ready Dockerfile:
 # take the node image from dockerhub as a base image to build our container on
 FROM node:alpine
 
-# sets the working directory, if doesn't exist creates it. 
+# sets the working directory, if it doesn't exist creates it. 
 # So here we create the /app directory and set it as the working directory - in one step. 
 # people write RUN mkdir /app before this line to create the directory first, but that's not necessary. 
 WORKDIR /app
@@ -218,9 +218,11 @@ exit
 * [Dockerizing a Node.js web app](https://nodejs.org/de/docs/guides/nodejs-docker-webapp/)
 * [How to Dockerize a Node.js application](https://buddy.works/guides/how-dockerize-node-application)
 * [Node.js Application with Docker - Quickstart](https://www.digitalocean.com/community/tutorials/how-to-build-a-node-js-application-with-docker-quickstart)
-
+* [Let’s Dockerize a Nodejs Express API](https://itnext.io/lets-dockerize-a-nodejs-express-api-22700b4105e4)
+* [Dockerizing a Node.js Web Application - with CI/CD Pipeline!!!!](https://semaphoreci.com/community/tutorials/dockerizing-a-node-js-web-application)
 Other Links
 
+* [Best practices for writing Dockerfiles - From Docker](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
 * [What is Dockerfile | How to create and build Dockerfile | Dockerfile Basic Commands](https://www.youtube.com/watch?v=LQjaJINkQXY)
 * [How to Build Docker Images with Dockerfile](https://linuxize.com/post/how-to-build-docker-images-with-dockerfile/)
 * [How to create Docker Images with a Dockerfile on Ubuntu](https://www.howtoforge.com/tutorial/how-to-create-docker-images-with-dockerfile)
@@ -228,6 +230,6 @@ Other Links
 * [Изучаем Docker, часть 4: уменьшение размеров образов и ускорение их сборки](https://habr.com/ru/company/ruvds/blog/440658/)
 * [Оптимизация образов Docker](https://habr.com/ru/post/234829/)
 * [Intro Guide to Dockerfile Best Practices](https://www.docker.com/blog/intro-guide-to-dockerfile-best-practices/)
-* []()
+* [Docker RUN vs CMD vs ENTRYPOINT (2016)](https://goinbigdata.com/docker-run-vs-cmd-vs-entrypoint/)
 * []()
 
