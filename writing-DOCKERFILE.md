@@ -29,11 +29,17 @@ CMD yarn start
 ```
 
 ## Docker Directives Used in This Dockerfile
+
 FROM 
+
 WORKDIR
+
 COPY adds files from your Docker client’s current directory.
+
 RUN 
+
 EXPOSE 
+
 CMD
 
 
