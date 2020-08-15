@@ -1,5 +1,10 @@
 # Writing Dockerfile
 
+### Prerequisites
+* Ubuntu
+* Docker
+
+
 Our ready Dockerfile: 
 ```
 # getting base image from DockerHub
@@ -30,17 +35,17 @@ CMD yarn start
 
 ## Docker Directives Used in This Dockerfile
 
-FROM 
+FROM Set the base-image for the new image that you're going to create from your Dockerfile. FROM must be located at the top of Dockerfile. It will initialize the building stage.
 
-WORKDIR
+WORKDIR Sets the default working directory of your Docker image. If it doesn't exist, it creates it first. 
 
 COPY adds files from your Docker client’s current directory.
 
-RUN 
+RUN Runs specified command(s) during the build process. Each RUN creates a new layer on top of the current image.
 
-EXPOSE 
+EXPOSE Exposes ports. The default protocol is TCP, but can also be UDP.
 
-CMD
+CMD Defines the default command to be executed once your container is up. Dockerfile must have only one CMD. 
 
 
 ## 1. Create Dockerfile
@@ -198,7 +203,13 @@ docker ps -a
 * [Dockerizing a Node.js web app](https://nodejs.org/de/docs/guides/nodejs-docker-webapp/)
 * [How to Dockerize a Node.js application](https://buddy.works/guides/how-dockerize-node-application)
 * [Node.js Application with Docker - Quickstart](https://www.digitalocean.com/community/tutorials/how-to-build-a-node-js-application-with-docker-quickstart)
-* []()
+
+Other Links
+
+* [What is Dockerfile | How to create and build Dockerfile | Dockerfile Basic Commands](https://www.youtube.com/watch?v=LQjaJINkQXY)
+* [How to Build Docker Images with Dockerfile](https://linuxize.com/post/how-to-build-docker-images-with-dockerfile/)
+* [How to create Docker Images with a Dockerfile on Ubuntu](https://www.howtoforge.com/tutorial/how-to-create-docker-images-with-dockerfile)
+* [Докер туториал](https://badcode.ru/docker-tutorial-dlia-novichkov-rassmatrivaiem-docker-tak-iesli-by-on-byl-ighrovoi-pristavkoi/#how_install_docker)
 * []()
 * []()
 
