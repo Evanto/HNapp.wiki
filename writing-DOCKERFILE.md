@@ -60,20 +60,29 @@ People often write `RUN mkdir /app` directive before this line to create the dir
 
 ## 4. Install Dependencies and Copy the Rest of Your App
 
-The `node:alpine` image comes with Node.js and Yarn package manager already installed. So the next step is to install dependencies for your app with Yarn. 
+To make our app work, we need our image to contain Node.js, Yarn package manager for JS, and project dependencies. Our base `node:alpine` image comes with Node.js and Yarn already installed. So we need to just copy the contents of our local app directory into the image working directory and install dependencies for our app with Yarn. One may think that it means writing `COPY /app` and `RUN yarn install`:
+```
+COPY . /app
+RUN yarn install 
+```
+But don't do this, there is a better way. The good practice is if your project requires installing dependencies, copy your dependency list (package.json in Node.js or requirements.txt in Python) as a separate step before installing dependencies, then move your application code.
 
-First, we need to copy the `package.json` to the root directory. This file contains a list of package versions for your project and is handled by the package manager. It is stored in the root directory of Node.js projects.  
+We speed up the container launch using the cache, splitting copying the folder and installing dependencies into 3 steps instead of 2, so that the installation of dependencies is a separate layer and cached, thus speeding up the download.
+
+Chances are you're using Docker for app development and are going to make frequent changes to your project's source code and then rerun your container. Installing project dependencies is often one of the most time-consuming operations in a Dockerfile, and it makes a lot of sense to make it into a separate layer to leverage Docker caching and speed up further Docker builds. 
+ 
+If we do this in 2 steps as above (copy the whole app folder and install dependencies), . the Docker will re-set dependencies on subsequent container launches after making changes, and this is one of the longest operations, which may take several minutes. Long operations should be placed in a separate layer and cached.
+
+If we make 3 layers, the first time we run the copy and install the dependency layer is cached, and the next time we run it, it is taken from the cache, provided that there are no changes in this file.
+To speed up docker builds.  
+
+First, we copy the `package.json` to the root directory. This file contains a list of package versions for your project and is handled by the package manager. It is stored in the root directory of Node.js projects.  
 
 COPY adds files from your Docker client’s current directory.
 
 ```
-# copy package.json from the current local directory to the working directory of our container 
 COPY package.json /app
-
-# install all dependencies for a project with Yarn (package manager for JS)
 RUN yarn install 
-
-# copy the remaining contents of the current directory to the working directory of our container
 COPY . /app
 ```
 
