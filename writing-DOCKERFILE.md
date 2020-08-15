@@ -89,14 +89,18 @@ When you don't make changes to your source code, Docker skips this step when whi
 ```
 This way installing dependencies will get cached in Docker and won't be repeated each time you run `docker build` after your source code changes. 
 
-## Bundle the App into Static Files for Production
+## Build the App for Production
 
+Run the command that will bundle the app into static files to the build folder for production: 
 ```
-# Bundles the app into static files for production
 RUN yarn build
 ```
 
+## 
 
+```
+EXPOSE 3000
+```
 
 #### Links
 * [Dockerizing a Node.js web app](https://nodejs.org/de/docs/guides/nodejs-docker-webapp/)
