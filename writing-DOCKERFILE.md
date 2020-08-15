@@ -133,13 +133,14 @@ docker ps
 Stop a container: 
 ```
 docker stop <your container id>
-
+```
 List all containers, including stopped ones: 
 ```
 docker ps -a
 ```
 
 #### Links
+
 * [Dockerizing a Node.js web app](https://nodejs.org/de/docs/guides/nodejs-docker-webapp/)
 * [How to Dockerize a Node.js application](https://buddy.works/guides/how-dockerize-node-application)
 * [Node.js Application with Docker - Quickstart](https://www.digitalocean.com/community/tutorials/how-to-build-a-node-js-application-with-docker-quickstart)
