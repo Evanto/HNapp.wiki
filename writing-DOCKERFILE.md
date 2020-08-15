@@ -56,7 +56,7 @@ Here we told Docker to:
 1. create a working directory named "app" if it doesn't exist
 2. set it as a working directory to execute further commands from. 
 
-People often write `RUN mkdir /app` directive before this line to create the directory first, but that's not necessary.
+People often write `RUN mkdir /app` directive before this line to create the directory, but that's not necessary.
 
 ## 4. Install Dependencies and Copy the Rest of Your App
 
