@@ -52,7 +52,11 @@ Next, we create a working directory, let's call it "app", that will hold applica
 ```
 WORKDIR /app
 ``` 
-Here we told Docker to create a working directory named "app" and set it as a working directory to execute further commands from. People often write `RUN mkdir /app` directive before this line to create the directory first, but that's not necessary.
+Here we told Docker to:
+1. create a working directory named "app" 
+2. set it as a working directory to execute further commands from. 
+
+People often write `RUN mkdir /app` directive before this line to create the directory first, but that's not necessary.
 
 ## 4. Install Dependencies and Copy the Rest of Your App
 
