@@ -60,12 +60,22 @@ People often write `RUN mkdir /app` directive before this line to create the dir
 
 ## 4. Install Dependencies and Copy the Rest of Your App
 
-To make our app work, we need our image to contain Node.js, Yarn package manager for JS, and project dependencies. Our base `node:alpine` image comes with Node.js and Yarn already installed. So we need to just copy the contents of our local app directory into the image working directory and install dependencies for our app with Yarn. One may think that it means writing `COPY /app` and `RUN yarn install`:
+To make our app work, we need our image to contain Node.js, Yarn package manager for JS, and project dependencies. Our base `node:alpine` image comes with Node.js and Yarn already installed. So we need to just copy the contents of our local app directory into the image working directory and install dependencies for our app with Yarn. There is one obvious but inefficient way of doing it that:
 ```
 COPY . /app
 RUN yarn install 
 ```
-But don't do this, there is a better way. The good practice is if your project requires installing dependencies, copy your dependency list (package.json in Node.js or requirements.txt in Python) as a separate step before installing dependencies, then move your application code.
+Don't do this. The best practice for projects that require dependencies is to do it in 3 steps: 
+1. copy your dependency list (package.json in Node.js or requirements.txt in Python) first as a separate step 
+2. install dependencies with the package manager 
+3. move the rest of your application code to the image working directory
+
+```
+COPY package.json /app
+RUN yarn install 
+COPY . /app
+```
+Here 
 
 We speed up the container launch using the cache, splitting copying the folder and installing dependencies into 3 steps instead of 2, so that the installation of dependencies is a separate layer and cached, thus speeding up the download.
 
@@ -80,19 +90,9 @@ First, we copy the `package.json` to the root directory. This file contains a li
 
 COPY adds files from your Docker client’s current directory.
 
-```
-COPY package.json /app
-RUN yarn install 
-COPY . /app
-```
 
-### Note
-People often copy the whole project directory at once and then install dependencies: 
-```
- COPY . /app  
- RUN yarn install  
-```
-However, this approach is inefficient as it leads to a long image building time. 
+ 
+This approach is inefficient as it leads to a long image building time. 
 When you don't make changes to your source code, Docker skips this step when while building a container. But normally one makes frequent changes to source code, and even a tiny change makes Docker run `yarn install` - one of the longest operations in the Dockerfile which can take several minutes. So to take advantage of cached Docker layers, it's better to split this step into two: 
 1. Copy `package.json` to the "app" directory and install all dependencies for a project with Yarn (package manager for JS)
 2. Copy the rest of the app code to the "app" directory of your image
