@@ -114,7 +114,7 @@ Make sure that your image was successfully created:
 ```
 docker images
 ```
-## Run Docker Container
+## Run Docker Container Based on Your Image
 
 Run a container from the image you've just built from Dockerfile. 
 
