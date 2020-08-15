@@ -109,6 +109,11 @@ You build an image from Dockerfile using `docker build` command with options. It
 ```
 docker build . -t flatris
 ```
+
+Make sure that your image was successfully created: 
+```
+docker images
+```
 ## Run Docker Container
 
 Run a container from the image you've just built from Dockerfile. 
