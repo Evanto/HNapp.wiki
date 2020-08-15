@@ -191,12 +191,22 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 
 Stop a container: 
 ```
-docker stop <your container id>
+docker stop <your container id or name>
 ```
 List all containers, including stopped ones: 
 ```
 docker ps -a
 ```
+To download base image locally from Docker Hub: 
+```
+docker pull centos
+```
+Where `centos` is the image name. 
+To remove an image: 
+```
+docker rmi centos
+```
+
 
 #### Links
 
