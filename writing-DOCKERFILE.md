@@ -97,6 +97,7 @@ RUN yarn build
 ```
 
 ## 
+It's nice to inform readers of a Dockerfile about all exposed ports. In this case, we have only one port exposed. This line tells that port 3000 will be exposed to the outside once the container is launched: 
 
 ```
 EXPOSE 3000
