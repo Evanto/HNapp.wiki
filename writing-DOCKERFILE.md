@@ -81,7 +81,7 @@ COPY . /app
 RUN yarn install 
 ```
 Don't do this. The best practice for projects that require dependencies is to split installing dependencies and moving the rest of the app: 
-1. Copy your dependency list (dor Node.js it's `package.json`) as a separate step 
+1. Copy your dependency list (for Node.js it's `package.json`) as a separate step 
 2. Install dependencies with the package manager 
 3. Copy the rest of your application code to the image working directory "app"
 
