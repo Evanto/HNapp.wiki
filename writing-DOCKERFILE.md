@@ -132,6 +132,16 @@ docker run . -it --rm -p 3000:3001 flatris
 ```
 In this case, Docker will map the 3000 port inside of the Docker container to the port 3001 on your machine. We map the port with the `-p 3000:3001` option, and the app will be available at [http://localhost:3000/](http://localhost:3000/) once the container is up. 
 
+Output: 
+```
+eve@private-199:~/Develop/flatris$ docker run -it --rm -p 3000:3000 635288eaf026 
+yarn run v1.22.4
+$ babel-node server/start-prod.js
+Firebase not configured
+> Ready on http://localhost:3000
+
+```
+
 Check that your container launched successfully and mapped ports correctly (lists all running containers): 
 ```
 docker ps
