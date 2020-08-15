@@ -121,9 +121,9 @@ Run a container from the image you've just built from Dockerfile. You do it with
 ```
 docker run . -it --rm -p 3000:3001 flatris
 ```
-Here we map the port with `-p 3000:3001`, and the app will be available at [http://localhost:3000/](http://localhost:3000/) once the container is up.
+In this case, Docker will map the 3000 port inside of the Docker container to the port 3001 on your machine. We map the port with the `-p 3000:3001` option, and the app will be available at [http://localhost:3000/](http://localhost:3000/) once the container is up. 
 
-Check that your container launched successfully (lists all running containers): 
+Check that your container launched successfully and mapped ports correctly (lists all running containers): 
 ```
 docker ps
 ```
