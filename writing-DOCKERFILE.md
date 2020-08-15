@@ -116,8 +116,13 @@ docker images
 ```
 ## Run Docker Container Based on Your Image
 
-Run a container from the image you've just built from Dockerfile. 
+Run a container from the image you've just built from Dockerfile. You do it with the `docker run` command with options, and you must explicitly provide a port that your app will be available at.
 
+```
+docker run . -it --rm -p 3000:3000 flatris
+```
+Here we map the port with `-p 3000:3000`, and the app will be available at `localhost:3000` once the container is up.
+ 
 
 #### Links
 * [Dockerizing a Node.js web app](https://nodejs.org/de/docs/guides/nodejs-docker-webapp/)
