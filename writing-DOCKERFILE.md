@@ -220,6 +220,12 @@ exit
 * [Node.js Application with Docker - Quickstart](https://www.digitalocean.com/community/tutorials/how-to-build-a-node-js-application-with-docker-quickstart)
 * [Let’s Dockerize a Nodejs Express API](https://itnext.io/lets-dockerize-a-nodejs-express-api-22700b4105e4)
 * [Dockerizing a Node.js Web Application - with CI/CD Pipeline!!!!](https://semaphoreci.com/community/tutorials/dockerizing-a-node-js-web-application)
+* [Методики уменьшения размеров образов Docker](https://habr.com/ru/company/ruvds/blog/485650/)
+* [Node.js Docker Tutorial – Know How to Use Node with Docker 2020](https://www.edureka.co/blog/node-js-docker-tutorial/)
+* [How To Use Docker Run Command With Examples](https://phoenixnap.com/kb/docker-run-command-with-examples)
+* [Slimming Down Your Docker Images](https://towardsdatascience.com/slimming-down-your-docker-images-275f0ca9337e)
+* []()
+
 Other Links
 
 * [Best practices for writing Dockerfiles - From Docker](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
@@ -232,8 +238,9 @@ Other Links
 * [КАК РАБОТАТЬ С DOCKERFILE?](https://wiki.merionet.ru/servernye-resheniya/9/kak-rabotat-s-dockerfile/)
 * [Docker: Image vs Container – What is What? – The Main Difference](https://www.shellhacks.com/docker-image-vs-container/)
 * [Изучаем Docker, часть 4: уменьшение размеров образов и ускорение их сборки](https://habr.com/ru/company/ruvds/blog/440658/)
+* [Изучаем Docker, часть 3: файлы Dockerfile](https://habr.com/ru/company/ruvds/blog/439980/)
 * [Оптимизация образов Docker](https://habr.com/ru/post/234829/)
 * [Intro Guide to Dockerfile Best Practices](https://www.docker.com/blog/intro-guide-to-dockerfile-best-practices/)
 * [Docker RUN vs CMD vs ENTRYPOINT (2016)](https://goinbigdata.com/docker-run-vs-cmd-vs-entrypoint/)
-* []()
-
+* [Используем Docker для разработки и развертывания React-приложений. Часть 1. !!!!](https://rysaev.dev/react-ci-cd-1/)
+* [How to use Docker run to run Docker containers in a simple way !!](https://pandorafms.com/blog/docker-run/)
