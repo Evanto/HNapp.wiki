@@ -60,6 +60,8 @@ The `node:alpine` image comes with Node.js and Yarn package manager already inst
 
 First, we need to copy the `package.json` to the root directory. This file contains a list of package versions for your project and is handled by the package manager. It is stored in the root directory of Node.js projects.  
 
+COPY adds files from your Docker client’s current directory.
+
 ```
 # copy package.json from the current local directory to the working directory of our container 
 COPY package.json /app
