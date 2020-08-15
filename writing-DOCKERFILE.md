@@ -29,7 +29,7 @@ CMD yarn start
 ```
 
 ## 1. Create Dockerfile
-Create a new empty file named Dockerfile and open it in any code editor of your choice: 
+Create a new empty file named Dockerfile without extension and open it in any code editor of your choice: 
 ```
 touch Dockerfile
 ```
