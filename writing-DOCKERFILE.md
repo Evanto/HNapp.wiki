@@ -28,7 +28,7 @@ EXPOSE 3000
 CMD yarn start 
 ```
 
-## Create Dockerfile
+## 1. Create Dockerfile
 Create a new empty file named Dockerfile and open it in any code editor of your choice: 
 ```
 touch Dockerfile
@@ -37,7 +37,7 @@ I'll do it in Sublime, that will create a file and automatically open it in one 
 ```
 subl Dockerfile
 ```
-## Add Base Image
+## 2. Add Base Image
 
 First, we need to define the base image that we're going to build our image on. Since we have a JS app, we'll use the node image from Docker Hub. We'll take the [node alpine container](https://hub.docker.com/r/mhart/alpine-node/) - a minimal Node.js built on Alpine Linux, which is much lighter than the node one. 
 
@@ -45,7 +45,7 @@ First, we need to define the base image that we're going to build our image on. 
 node:alpine
 ```
 
-## Create and Set Working Directory 
+## 3. Create and Set Working Directory 
 
 Next, we create a working directory, let's call it "app", that will hold application code inside the image, and set it as a working directory. The WORKDIR directive does it in one step:   
 
@@ -54,7 +54,7 @@ WORKDIR /app
 ``` 
 Here we told Docker to create a working directory named "app" and set it as a working directory to execute further commands from. People often write `RUN mkdir /app` directive before this line to create the directory first, but that's not necessary.
 
-## Install Dependencies 
+## 4. Install Dependencies 
 
 The `node:alpine` image comes with Node.js and Yarn package manager already installed. So the next step is to install dependencies for your app with Yarn. 
 
@@ -89,7 +89,7 @@ When you don't make changes to your source code, Docker skips this step when whi
 ```
 This way installing dependencies will get cached in Docker and won't be repeated each time you run `docker build` after your source code changes. 
 
-## Build the App for Production
+## 5. Build the App for Production
 
 Run the command that will bundle the app into static files to the build folder for production: 
 ```
