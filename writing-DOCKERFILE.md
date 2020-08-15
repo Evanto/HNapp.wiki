@@ -60,12 +60,12 @@ People often write `RUN mkdir /app` directive before this line to create the dir
 
 ## 4. Install Dependencies and Copy the Rest of Your App
 
-To make our app work, we need our image to contain Node.js, Yarn package manager for JS, and project dependencies. Our base `node:alpine` image comes with Node.js and Yarn already installed. So we need to just copy the contents of our local app directory into the image working directory and install dependencies for our app with Yarn. There is one obvious but inefficient way of doing it that:
+Flatris app requires its Docker image to include Node.js, Yarn package manager for JS, and project dependencies. Our base `node:alpine` image comes with Node.js and Yarn already installed. So all we have to do is copy the contents of our local app directory into the image working directory and install dependencies with Yarn. There is an obvious but inefficient way of doing that:
 ```
 COPY . /app
 RUN yarn install 
 ```
-Don't do this. The best practice for projects that require dependencies doing this in 3 steps: 
+Don't do this. The best practice for projects that require dependencies is to split installing dependencies and moving the rest of the app: 
 1. copy your dependency list (package.json in Node.js or requirements.txt in Python) first as a separate step 
 2. install dependencies with the package manager 
 3. move the rest of your application code to the image working directory
