@@ -123,9 +123,20 @@ docker run . -it --rm -p 3000:3001 flatris
 ```
 Here we map the port with `-p 3000:3001`, and the app will be available at [http://localhost:3000/](http://localhost:3000/) once the container is up.
 
-Check that your container launched successfully: 
+Check that your container launched successfully (lists all running containers): 
 ```
 docker ps
+```
+
+## Managing Containers
+
+Stop a container: 
+```
+docker stop <your container id>
+
+List all containers, including stopped ones: 
+```
+docker ps -a
 ```
 
 #### Links
