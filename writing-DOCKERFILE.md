@@ -199,14 +199,17 @@ docker ps -a
 ```
 To download base image locally from Docker Hub: 
 ```
-docker pull centos
+docker pull node
 ```
-Where `centos` is the image name. 
+Where `node` is the image name. 
 To remove an image: 
 ```
-docker rmi centos
+docker rmi node
 ```
-
+To quit running container session and get back to your host:
+```
+exit
+```
 
 #### Links
 
