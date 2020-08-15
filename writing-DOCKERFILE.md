@@ -47,7 +47,7 @@ node:alpine
 
 ## 3. Create and Set Working Directory 
 
-Next, we create a working directory, let's call it "app", that will hold application code inside the image, and set it as a working directory. The WORKDIR directive does it in one step:   
+Next, we create a working directory, let's call it "app", that will hold application code inside the Docker image, and set it as a working directory. WORKDIR directive does this in one step:   
 
 ```
 WORKDIR /app
