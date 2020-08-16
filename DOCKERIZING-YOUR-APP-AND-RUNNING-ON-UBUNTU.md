@@ -128,7 +128,7 @@ Firebase not configured
 <a name="seeapp"></a>
 ## 9. See Your App on Localhost
 
-Go to the browser and see your app up and running on [localhost:3000 ](localhost:3000). 
+Go to the browser and see your app up and running on [localhost:3000](localhost:3000). 
 
 Double-check that your container launched successfully and mapped ports correctly (lists all running containers): 
 ```
