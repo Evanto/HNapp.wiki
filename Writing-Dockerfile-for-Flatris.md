@@ -10,12 +10,7 @@
 6. [List Exposed Port](#portexpose)
 7. [Specify Commands to Run Once Container is Up](#runatlaunch)
 
- 
-### Prerequisites
-* Ubuntu
-* Docker
-
-Here is a Dockerfile that we'll learn to write in this post step-by-step: 
+Here is a Dockerfile that we'll learn to write step-by-step in this post: 
 ```
 # get base image from DockerHub to build your image on
 
