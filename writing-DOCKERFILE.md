@@ -140,7 +140,8 @@ Run a container from the image you've just built from Dockerfile. You do it with
 ```
 docker run . -it --rm -p 3000:3000 flatris
 ```
-In this case, Docker will map the 3000 port inside of the Docker container to the port 3000 on your machine. We map the port with the `-p 3000:3000` option, and the app will be available at [http://localhost:3000/](http://localhost:3000/) once the container is up. 
+In this case, Docker will map port 3000 of your host machine to port 3000 in the Docker container. We map the port with the `-p 3000:3000` option, and the app will be available at [http://localhost:3000/](http://localhost:3000/) once the container is up. 
+
 
 The -it flag makes a container start in an interactive mode that allows you to interact with /bin/bash - have a bash session inside the container. It takes you inside the Docker container. 
 
