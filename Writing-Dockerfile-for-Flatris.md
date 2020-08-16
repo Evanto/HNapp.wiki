@@ -66,8 +66,9 @@ touch Dockerfile
 I'll use Sublime, it will create a file and open it automatically in one step: 
 ```
 subl Dockerfile
+```
 
-<a name="baseimage"></a>```
+<a name="baseimage"></a>
 ## 2. Specify Base Image
 
 First, we need to define the base image that we're going to build our image on. Since we have a JS app, we'll use the node image from Docker Hub. We'll take the [node alpine container](https://hub.docker.com/r/mhart/alpine-node/) - a minimal Node.js built on Alpine Linux, which is much lighter than the node one. 
