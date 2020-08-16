@@ -78,7 +78,7 @@ In the previous versions of Docker, there was a requirement to start the file na
 <a name="writedockerfile"></a>
 ## 6. Write Your Dockerfile 
 Use this instruction to write your Dockerfile for Flatris app:
-[Writing a simple Dockerfile for Node.js App](https://github.com/Evanto/HNapp/wiki/writing-DOCKERFILE)
+* [Writing a simple Dockerfile for Node.js App](https://github.com/Evanto/HNapp/wiki/writing-DOCKERFILE)
 
 <a name="buildimage"></a>
 ## 7. Build Docker Image from Dockerfile 
