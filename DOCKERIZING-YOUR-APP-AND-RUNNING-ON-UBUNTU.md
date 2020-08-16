@@ -54,7 +54,8 @@ Here is a short instruction on how to do this: [Add Current User to the Docker G
 
 <a name="cloneapp"></a> 
 ## 4. Clone the App That You’re Going to Dockerize 
-Clone the app you’re going to dockerize - in our case, it's Flatris, and go to the project directory:
+Clone the Flatris app that we're doing to dockerize and go to the project directory:
+
 ```
 git clone https://github.com/timurb/flatris.git
 cd flatris/
