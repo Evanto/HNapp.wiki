@@ -1,13 +1,14 @@
 # Writing Dockerfile
 
 ## Contents 
+
 1. Create Dockerfile
-2. 
-3. 
-4. 
-5.
-6. 
-7.
+2. Specify Base Image
+3. Create and Set Working Directory
+4. Install Dependencies and Copy the Rest of Your App
+5. Build Your App for Production
+6. List Exposed Port
+7. Specify Commands to Run Once Container is Up 
  
 ### Prerequisites
 * Ubuntu
@@ -65,7 +66,7 @@ I'll use Sublime, it will create a file and open it automatically in one step:
 ```
 subl Dockerfile
 ```
-## 2. Add Base Image
+## 2. Specify Base Image
 
 First, we need to define the base image that we're going to build our image on. Since we have a JS app, we'll use the node image from Docker Hub. We'll take the [node alpine container](https://hub.docker.com/r/mhart/alpine-node/) - a minimal Node.js built on Alpine Linux, which is much lighter than the node one. 
 
@@ -103,7 +104,7 @@ Here we:
 
 This way installing dependencies will get cached in Docker and won't run each time you make changes to the source code of your app and rerun the container. It helps to optimize and speed up the building process.   
  
-## 5. Build the App for Production
+## 5. Build Your App for Production
 
 Run the command that will bundle the app into static files to the build folder for production: 
 ```
@@ -117,7 +118,7 @@ It's nice to inform readers of a Dockerfile about all exposed ports. In this cas
 ```
 EXPOSE 3000
 ```
-## 7. Execute Specified Command Once the Container is Up
+## 7. Specify Commands to Run Once Container is Up 
 
 Finally, add the command that you want to be executed by default once your container is up (after you run `docker run` on your image in the terminal). In your case, we want our app to get built and launch. 
 ```
