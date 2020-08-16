@@ -1,4 +1,4 @@
-# Dockerizing an App and Running it in a Container on Ubuntu
+# Dockerizing Node App and Running it in a Container on Ubuntu
 
 Let's see how to containerize your app by writing a dockerfile, build an image from it, and run your build locally in Docker. The core workflow around the dockerfile is: 
 
