@@ -1,6 +1,6 @@
 # Dockerizing Node App and Running it in a Container on Ubuntu
 
-Let's see how to containerize your app by writing a dockerfile, build an image from it, and run your build locally in Docker. The core workflow around the dockerfile is: 
+Let's see how to containerize your app by writing a Dockerfile, build an image from it, and run your build locally in Docker. The core workflow around the Dockerfile is: 
 
 Write Dockerfile -> build an image from a Dockerfile with `docker build` -> run the image with `docker run`. 
 
@@ -13,18 +13,18 @@ We'll dockerize a JS app called [Flatris](https://github.com/timurb/flatris) fro
 
 1. [Install Docker ](#installdocker)
 2. [Test Docker installation with `docker ps`](#testdocker)
-3. [Add your current user to the `docker` group (if necessary)](#adduser)
-4. [Clone the app you’re going to dockerize (flatris) with `git clone` and go to the project directory `cd flatris`](#cloneapp)
-5. [In the root of your project directory, create dockerfile: `subl dockerfile` if using Sublime text editor](#adddockerfile)
-6. [Write your dockerfile](#writedockerfile)
-7. [Build an image from dockerfile and give it a name with `docker build . -t flatris`](#buildimage)
-8. [Run your Docker container explicitly providing the port with `docker run . -it --rm -p 3000:3000 flatris`](#runcontainer)
+3. [Add current user to Docker group (if necessary)](#adduser)
+4. [Clone app with `git clone` and go to the project directory `cd flatris`](#cloneapp)
+5. [Create Dockerfile in app director: `subl dockerfile`](#adddockerfile)
+6. [Write Dockerfile](#writedockerfile)
+7. [Build named image from dockerfile: `docker build . -t flatris`](#buildimage)
+8. [Run Docker container providing the port: `docker run . -it --rm -p 3000:3000 flatris`](#runcontainer)
 9. [See your app on `localhost:3000`](#seeapp)
 
 
 <a name="installdocker"></a>
 ## 1. Install Docker
-I installed Docker by following all the steps of the official installation guide [Install Docker on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). As a text editor for writing the dockerfile I'll be using Sublime text editor with dockerfile syntax highlighting. You can use any editor of your choice. 
+I installed Docker by following all the steps of the official installation guide [Install Docker on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). As a text editor for writing the Dockerfile, I'll be using Sublime text editor with Dockerfile syntax highlighting. You can use any editor of your choice. 
 Check Docker version: 
 ```
 docker -version
@@ -63,7 +63,7 @@ cd flatris/
 <a name="adddockerfile"></a> 
 ## 5. Create Dockerfile
 
-In the root of your project directory, create dockerfile: `subl Dockerfile` if using Sublime text editor. This will create a new empty dockerfile and open it in Sublime. 
+In the root of your project directory, create Dockerfile: `subl Dockerfile` if using Sublime text editor. This will create a new empty Dockerfile and open it in Sublime. 
 In the previous versions of Docker, you could write the file name only from the capital letter (Dockerfile). Today, it's not a mistake anymore to use lowercase (dockerfile), but kind of good practice to still use the former to avoid confusing anyone. 
 
 <a name="writedockerfile"></a>
@@ -72,7 +72,7 @@ In the previous versions of Docker, you could write the file name only from the 
 <a name="buildimage"></a>
 ## 7. Build and Image from Dockerfile with Your App Inside
 
-Build an image from dockerfile and give it a name with `docker build . -t flatris`
+Build an image from Dockerfile and give it a name with `docker build . -t flatris`
 
 <a name="runimage"></a>
 ## 8. Run Your Dockerized App (Docker Container)
@@ -82,5 +82,5 @@ Run your Docker container explicitly providing the port with `docker run . -it -
 <a name="seeapp"></a>
 ## 9. See Your App on Localhost
 
-Go to the browser and see your app up and runnung on [localhost:3000 ](localhost:3000 ) 
+Go to the browser and see your app up and running on [localhost:3000 ](localhost:3000 ) 
  
