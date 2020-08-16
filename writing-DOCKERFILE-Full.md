@@ -200,7 +200,7 @@ exit
 * [Node.js Docker Tutorial – Know How to Use Node with Docker 2020](https://www.edureka.co/blog/node-js-docker-tutorial/)
 * [How To Use Docker Run Command With Examples](https://phoenixnap.com/kb/docker-run-command-with-examples)
 * [Slimming Down Your Docker Images](https://towardsdatascience.com/slimming-down-your-docker-images-275f0ca9337e)
-* []()
+* [Dockerize your JavaScript web applications efficiently 2020](https://graphaware.com/javascript/2020/03/12/dockerize-javascript-web-apps.html)
 
 Other Links
 
@@ -220,3 +220,7 @@ Other Links
 * [Docker RUN vs CMD vs ENTRYPOINT (2016)](https://goinbigdata.com/docker-run-vs-cmd-vs-entrypoint/)
 * [Используем Docker для разработки и развертывания React-приложений. Часть 1. !!!!](https://rysaev.dev/react-ci-cd-1/)
 * [How to use Docker run to run Docker containers in a simple way !!](https://pandorafms.com/blog/docker-run/)
+
+Links on Docker Installation
+
+* [How to install Docker on Ubuntu 18.04 LTS](https://serverspace.io/support/help/how-to-install-docker-on-ubuntu-18-04-lts/)
