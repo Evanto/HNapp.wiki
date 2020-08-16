@@ -12,7 +12,7 @@ We'll dockerize a JS app called [Flatris](https://github.com/timurb/flatris) fro
 ## Steps
 
 1. [Install Docker ](#installdocker)
-2. [Test installation with `docker ps`](#testdocker)
+2. [Test Docker installation with `docker ps`](#testdocker)
 3. [Add your current user to the `docker` group (if necessary)](#adduser)
 4. [Clone the app you’re going to dockerize (flatris) with `git clone` and go to the project directory `cd flatris`](#cloneapp)
 5. [In the root of your project directory, create dockerfile: `subl dockerfile` if using Sublime text editor](#adddockerfile)
