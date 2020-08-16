@@ -1,4 +1,4 @@
-# Writing Dockerfile
+# Writing Dockerfile for Flatris App
 
 ## Contents 
 
