@@ -80,23 +80,20 @@ People often write `RUN mkdir /app` directive before this line to create the dir
 
 ## 4. Install Dependencies and Copy the Rest of Your App
 
-Flatris app requires its Docker image to include Node.js, Yarn package manager for JS, and project dependencies. Our base `node:alpine` image comes with Node.js and Yarn already installed. So all we have to do is copy the contents of our local app directory into the image working directory and install dependencies with Yarn. 
+Flatris app requires Node.js, Yarn package manager for JS, and project dependencies. Our base image `node:alpine` comes with Node.js and Yarn already installed. So all we need is to copy the contents of our app directory into the working directory of the Docker image and install dependencies with Yarn. 
 
-Instead of doing just COPY to move app directory and RUN to install dependencies, we'll apply best practices to leverage Docker caching for this step:
+Just adding COPY directive to move the whole app directory and RUN to install dependencies is not a good idea here. The best practice for projects that require dependencies is to split installing them and moving the rest of the app. This approach allows to leverage Docker caching for installing dependencies. 
 ```
 COPY package.json /app
 RUN yarn install 
 COPY . /app
 ```
+Here we: 
+1. Copy the dependency file (for Node.js it's `package.json`) separately from the rest of the app 
+2. Install dependencies with the `yarn install` command of Yarn package manager 
+3. Copy the rest of the app to the image's working directory "app"
 
-The best practice for projects that require dependencies is to split installing dependencies and moving the rest of the app: 
-1. Copy your dependency list (for Node.js it's `package.json`) as a separate step 
-2. Install dependencies with the package manager 
-3. Copy the rest of your application code to the image working directory "app"
-
-This way installing dependencies will get cached in Docker and won't run each time you make changes to the source code of your app and rerun the container.   
-
-We speed up the container launch leveraging Docker layer caching by splitting copying the folder and installing dependencies into 3 steps instead of 2, so that the installation of dependencies is a separate layer and cached, thus speeding up the download.
+This way installing dependencies will get cached in Docker and won't run each time you make changes to the source code of your app and rerun the container. It helps to optimize and speed up the building process.   
  
 ## 5. Build the App for Production
 
