@@ -1,6 +1,8 @@
 # Writing Dockerfile for Flatris App
 
-## Contents 
+Dockerfile is an instruction for Docker on to build an image. Docker will go through Dockerfile and execute in line by line, creating a layer (container) for each step and reflecting this in your console logs.  
+
+## Steps 
 
 1. [Create Dockerfile](#makedockerfile)
 2. [Specify Base Image](#baseimage)
