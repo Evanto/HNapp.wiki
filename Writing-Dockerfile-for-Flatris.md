@@ -101,13 +101,22 @@ Run the command that will bundle the app into static files to the build folder f
 RUN yarn build
 ```
 
-## List Exposed Ports
+## 6. List Exposed Ports
 
 It's nice to inform readers of a Dockerfile about all exposed ports. In this case, we have only one port exposed. This line tells that port 3000 will be exposed to the outside once the container is launched: 
 
 ```
 EXPOSE 3000
 ```
+## 7. Execute Specified Command Once the Container is Up
+
+Finally, add the command that you want to be executed by default once your container is up (after you run `docker run` on your image in the terminal). In your case, we want our app to get built and launch. 
+```
+CMD yarn start 
+```
+
+
+
 ## Managing Containers
 
 Stop a container: 
