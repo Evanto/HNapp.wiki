@@ -15,7 +15,7 @@
 * Ubuntu
 * Docker
 
-Our ready Dockerfile: 
+Here is a Dockerfile that we'll learn to write in this post step-by-step: 
 ```
 # get base image from DockerHub to build your image on
 
