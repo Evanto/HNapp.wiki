@@ -13,7 +13,7 @@ We'll dockerize a JS app called [Flatris](https://github.com/timurb/flatris) fro
 
 1. [Install Docker ](#installdocker)
 2. [Test Docker installation with `docker ps`](#testdocker)
-3. [Add current user to Docker group (if necessary)](#adduser)
+3. [Add current user to Docker group if necessary: `exec su -l $USER`](#adduser)
 4. [Clone app with `git clone` and go to the project directory `cd flatris`](#cloneapp)
 5. [Create Dockerfile in app director: `subl dockerfile`](#adddockerfile)
 6. [Write Dockerfile](#writedockerfile)
