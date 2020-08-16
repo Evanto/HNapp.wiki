@@ -72,6 +72,7 @@ I'll use Sublime. This will create a file and open it automatically in one step:
 ```
 subl Dockerfile
 
+```
 In the previous versions of Docker, there was a requirement to start the file name with the capital letter (Dockerfile). It's not a technical mistake anymore to use lowercase (dockerfile), but it is still better to use the former to avoid confusing others. 
 
 <a name="writedockerfile"></a>
