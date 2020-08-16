@@ -4,21 +4,19 @@
 * Ubuntu
 * Docker
 
-
 Our ready Dockerfile: 
 ```
-# getting base image from DockerHub
-# take the node image from dockerhub as a base image to build our container on
+# get base image from DockerHub to build your image on
+
 FROM node:alpine
 
-# sets the working directory, if it doesn't exist creates it. 
-# So here we create the /app directory and set it as the working directory - in one step. 
-# people write RUN mkdir /app before this line to create the directory first, but that's not necessary. 
+# create and set app working directory inside your image  
 WORKDIR /app
 
-# copy package.json from current local directory to the working directory of our container 
+# copy dependencies file to image
 COPY package.json /app
-# installs Yarn - package manager for JS
+
+# install project dependencies with Yarn package manager
 RUN yarn install 
 
 # copy contents of the current directory to the working directory of our container
@@ -27,25 +25,26 @@ COPY . /app
 # Bundles the app into static files for production
 RUN yarn build
 
-# FYI that 
+# Map ports
 EXPOSE 3000
-# command launched by default once the image is up. yarn start starts the webserver
+
+# command to run once the container is up
 CMD yarn start 
 ```
 
 ## Docker Directives Used in This Dockerfile
 
-FROM Set the base-image for the new image that you're going to create from your Dockerfile. FROM must be located at the top of Dockerfile. It will initialize the building stage.
+* **FROM** - pulls base image that you're going to build your image on from Docker Hub. Must be located at the top of Dockerfile. It will initialize the building stage.
 
-WORKDIR Sets the default working directory of your Docker image. If it doesn't exist, it creates it first. 
+* **WORKDIR** - sets the default working directory of your Docker image. If it doesn't exist, it creates it first. 
 
-COPY adds files from your Docker client’s current directory.
+* **COPY** - adds files from your Docker client’s current directory to your image.
 
-RUN Runs specified command(s) during the build process. Each RUN creates a new layer on top of the current image.
+* **RUN** - runs the specified command(s) during the image building process. Each RUN creates a new layer on top of the current image.
 
-EXPOSE Exposes ports. The default protocol is TCP, but can also be UDP.
+* **EXPOSE** - exposes ports. The default protocol is TCP, but can also be UDP.
 
-CMD Defines the default command to be executed once your container is up. Dockerfile must have only one CMD. 
+* **CMD** - defines the default command to be executed once your container is up. Dockerfile should end with CMD. 
 
 
 ## 1. Create Dockerfile
