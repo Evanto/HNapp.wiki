@@ -64,8 +64,15 @@ cd flatris/
 <a name="adddockerfile"></a> 
 ## 5. Create Dockerfile
 
-In the root of your project directory, create Dockerfile: `subl Dockerfile` if using Sublime text editor. This will create a new empty Dockerfile and open it in Sublime. 
-In the previous versions of Docker, you could write the file name only from the capital letter (Dockerfile). Today, it's not a mistake anymore to use lowercase (dockerfile), but kind of good practice to still use the former to avoid confusing anyone. 
+In the root of your project directory create a new empty file named Dockerfile without any extension and open it in any code editor of your choice: 
+```
+touch Dockerfile
+```
+I'll use Sublime. This will create a file and open it automatically in one step: 
+```
+subl Dockerfile
+
+In the previous versions of Docker, there was a requirement to start the file name with the capital letter (Dockerfile). It's not a technical mistake anymore to use lowercase (dockerfile), but it is still better to use the former to avoid confusing others. 
 
 <a name="writedockerfile"></a>
 ## 6. Write Your Dockerfile 
