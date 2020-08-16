@@ -76,19 +76,69 @@ In the previous versions of Docker, there was a requirement to start the file na
 
 <a name="writedockerfile"></a>
 ## 6. Write Your Dockerfile 
+Use this instruction to write your Dockerfile for Flatris app:
+[Writing a simple Dockerfile for Node.js App](https://github.com/Evanto/HNapp/wiki/writing-DOCKERFILE)
 
 <a name="buildimage"></a>
-## 7. Build and Image from Dockerfile with Your App Inside
+## 7. Build Docker Image from Dockerfile 
 
-Build an image from Dockerfile and give it a name with `docker build . -t flatris`
+Build an image from Dockerfile using the `docker build` command with options. It's a good idea to name your images as it makes it easier to identify and use them further. Here we use the `-t` flag to build an image with the name "flatris": 
+```
+docker build . -t flatris
+```
+
+Make sure that your image was successfully created: 
+```
+docker images
+```
+Output: 
+```
+eve@private-199:~/Develop/flatris$ docker images
+REPOSITORY                        TAG                   IMAGE ID            CREATED             SIZE
+flatris                           latest                635288eaf026        5 minutes ago       813MB
+<none>                            <none>                b566dd3a005d        20 minutes ago      813MB
+<none>                            <none>                c847ef43f302        2 hours ago         807MB
+
+```
 
 <a name="runimage"></a>
-## 8. Run Your Dockerized App (Docker Container)
+## 8. Run Docker Container Based on Your Image
 
-Run your Docker container explicitly providing the port with `docker run . -it --rm -p 3000:3000 flatris`
+Run your Docker container based on the image you've just built. You must explicitly provide port mapping in `docker run` command:
+
+```
+docker run . -it --rm -p 3000:3000 flatris
+```
+Here: 
+`-p 3000:3000` - Docker will map port 3000 of your host machine to port 3000 in the Docker container. The app will be available at [http://localhost:3000/](http://localhost:3000/) once the container is up. 
+`-it ` - makes a container start in an interactive mode that allows you to interact with /bin/bash - have a bash session inside the container. It takes you inside the Docker container. 
+`--rm` - will remove the container once it's stopped to avoid cluttering your machine with old heavy containers. 
+
+Output: 
+```
+eve@private-199:~/Develop/flatris$ docker run -it --rm -p 3000:3000 635288eaf026 
+yarn run v1.22.4
+$ babel-node server/start-prod.js
+Firebase not configured
+> Ready on http://localhost:3000
+
+```
 
 <a name="seeapp"></a>
 ## 9. See Your App on Localhost
 
-Go to the browser and see your app up and running on [localhost:3000 ](localhost:3000 ) 
+Go to the browser and see your app up and running on [localhost:3000 ](localhost:3000). 
+
+Double-check that your container launched successfully and mapped ports correctly (lists all running containers): 
+```
+docker ps
+```
+
+Output: 
+```
+eve@private-199:~/Develop/flatris$ docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+362772d0d584        flatris        "docker-entrypoint.s…"   3 minutes ago       Up 3 minutes        0.0.0.0:3000->3000/tcp   zealous_montalcini
+
+```
  
