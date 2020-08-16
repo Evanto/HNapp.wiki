@@ -10,7 +10,7 @@
 6. [List Exposed Port](#portexpose)
 7. [Specify Commands to Run Once Container is Up](#runatlaunch)
 
-Here is a Dockerfile that we'll learn to write step-by-step in this post: 
+Here is a simple Dockerfile that we'll learn to write step-by-step in this post: 
 ```
 # get base image from DockerHub to build your image on
 
