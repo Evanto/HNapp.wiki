@@ -190,6 +190,7 @@ exit
 ```
 
 #### Links
+* [Learn to build and deploy your distributed applications easily to the cloud with Docker](https://docker-curriculum.com/)
 * [How to Install Docker and Run Docker Containers in Ubuntu](https://www.tecmint.com/install-docker-and-run-docker-containers-in-ubuntu/)
 * [Dockerizing a Node.js web app !!!](https://nodejs.org/de/docs/guides/nodejs-docker-webapp/)
 * [How to Dockerize a Node.js application](https://buddy.works/guides/how-dockerize-node-application)
